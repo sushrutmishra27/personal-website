@@ -1,26 +1,22 @@
-# Sushrut KM — Personal Website
+# Sushrut KM: personal website
 
 A static personal website for Sushrut KM, a developer turned marketer.
-Developer Content Marketer at Bito.ai and Head of Growth Content at Devable.ai.
+Head of Growth & Content at Devable.ai.
 
 ## Stack
 
 - Plain HTML, CSS, and vanilla JavaScript (no build step)
-- Monochrome design (black / white / grey) with a light/dark/auto theme toggle
-- Day- and time-aware headline based on the host's local timezone
+- Metric-first, image-led design: Hanken Grotesk + JetBrains Mono, light pages with a dark "work stage", green signal accent
+- Animated isometric dot-matrix card art rendered on canvas (`cards.js`), paused offscreen and static under reduced motion
 
 ## Structure
 
-- `index.html` — home
-- `about.html` — about
-- `projects.html` — projects
-- `kind-words.html` — testimonials
-- `writing.html` — writing
-- `toolkit.html` — toolkit
-- `reading.html` — reading list
-- `case-studies.html` — case studies
-- `styles.css` — shared styles
-- `script.js` — shared scripts (theme toggle, time-aware headline, etc.)
+- `index.html`: home (hero, selected work, talks, results, writing)
+- `about.html`, `projects.html`, `writing.html`, `kind-words.html`, `toolkit.html`, `reading.html`: subpages
+- `v2.css`: design tokens, nav, footer and homepage styles (shared by every page)
+- `pages.css`: subpage components (timeline, project grid, testimonials, lists, chips)
+- `cards.js`: canvas scenes for work, writing and project cards (`data-scene="..."`)
+- `script.js`: subpage nav, scroll reveal, contact modal, local time, copy email
 
 ## Run locally
 

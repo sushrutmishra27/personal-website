@@ -1,48 +1,32 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>About · Sushrut Mishra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="v2.css" />
+<link rel="stylesheet" href="pages.css" />
 </head>
-<body data-page="about">
-  <button class="menu-btn" id="menuBtn">☰</button>
-  <div class="layout">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="index.html"><span class="signature">Sushrut</span></a>
-      <nav class="nav-group">
-        <div class="label">Menu</div>
-        <a class="nav-item" href="index.html"><span class="num">01</span> Home <span class="arrow">↗</span></a>
-        <a class="nav-item active" href="about.html"><span class="num">02</span> About <span class="arrow">↗</span></a>
-        <a class="nav-item" href="projects.html"><span class="num">03</span> Projects <span class="arrow">↗</span></a>
-        <a class="nav-item" href="kind-words.html"><span class="num">04</span> Kind Words <span class="arrow">↗</span></a>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Sushrut KM</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#work">Work</a>
+        <a href="projects.html">Projects</a>
+        <a href="writing.html">Writing</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="kind-words.html">Kind words</a>
+        <a class="nav-cta" href="mailto:sushrutmishra27@gmail.com" data-contact>Get in touch</a>
       </nav>
-      <nav class="nav-group">
-        <div class="label">Resources</div>
-        <a class="nav-item" href="writing.html"><span class="num">05</span> Writing <span class="arrow">↗</span></a>
-        <a class="nav-item" href="toolkit.html"><span class="num">06</span> Skills &amp; Toolkit <span class="arrow">↗</span></a>
-        <a class="nav-item" href="reading.html"><span class="num">07</span> Reading List <span class="arrow">↗</span></a>
-      </nav>
-      <nav class="nav-group">
-        <div class="label">Connect</div>
-        <a class="nav-item" href="mailto:sushrutmishra27@gmail.com"><span class="num">08</span> Contact <span class="arrow">↗</span></a>
-        <a class="nav-item" href="https://www.linkedin.com/in/sushrutkm/" target="_blank" rel="noopener"><span class="num"></span> LinkedIn <span class="arrow">↗</span></a>
-        <a class="nav-item" href="https://x.com/SushrutKM" target="_blank" rel="noopener"><span class="num"></span> X <span class="arrow">↗</span></a>
-      </nav>
-      <div class="sidebar-footer">
-        <div class="theme-toggle" id="themeToggle">
-          <button data-theme-set="light" class="active">light</button>
-          <button data-theme-set="dark">dark</button>
-          <button data-theme-set="auto">auto</button>
-        </div>
-      </div>
-    </aside>
+    </div>
+  </header>
 
-    <main class="content">
+    <main class="page">
       <div class="wrap">
         <section class="page-head">
           <span class="kicker mono">// about</span>
@@ -127,12 +111,47 @@
               <a href="https://github.com/sushrutmishra27" target="_blank" rel="noopener"><span class="sicon gh"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.4-2.2-.2-4.5-1.1-4.5-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.3 9.3 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.5 5 .3.3.6.9.6 1.8v2.7c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></span> GitHub</a>
             </div>
           </div>
-
-          <div class="foot-meta"><span class="mono">© 2026 Sushrut Mishra</span><span class="mono">developer turned marketer</span></div>
         </section>
       </div>
     </main>
-  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="f-lead">Let's work together.</div>
+          <p class="f-note">Head of Growth &amp; Content at Devable.ai. Always up for content, developer marketing, and growth that actually ships.</p>
+        </div>
+        <div>
+          <h4>Pages</h4>
+          <a href="index.html">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="writing.html">Writing</a>
+          <a href="about.html">About</a>
+          <a href="kind-words.html">Kind words</a>
+          <a href="toolkit.html">Skills &amp; toolkit</a>
+          <a href="reading.html">Reading list</a>
+        </div>
+        <div>
+          <h4>Elsewhere</h4>
+          <a href="https://www.linkedin.com/in/sushrutkm/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://x.com/SushrutKM" target="_blank" rel="noopener">X</a>
+          <a href="https://github.com/sushrutmishra27" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://sushrut27.substack.com/" target="_blank" rel="noopener">Substack</a>
+        </div>
+        <div>
+          <h4>Say hi</h4>
+          <a href="mailto:sushrutmishra27@gmail.com">sushrutmishra27@gmail.com</a>
+          <a href="https://sushrut27.substack.com/" target="_blank" rel="noopener">Developer Turned Marketer →</a>
+        </div>
+      </div>
+      <div class="foot-base">
+        <span>© 2026 Sushrut KM</span>
+        <span>designed &amp; coded by me</span>
+      </div>
+    </div>
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>

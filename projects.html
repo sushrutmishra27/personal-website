@@ -1,48 +1,32 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Projects · Sushrut Mishra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="v2.css" />
+<link rel="stylesheet" href="pages.css" />
 </head>
-<body data-page="projects">
-  <button class="menu-btn" id="menuBtn">☰</button>
-  <div class="layout">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="index.html"><span class="signature">Sushrut</span></a>
-      <nav class="nav-group">
-        <div class="label">Menu</div>
-        <a class="nav-item" href="index.html"><span class="num">01</span> Home <span class="arrow">↗</span></a>
-        <a class="nav-item" href="about.html"><span class="num">02</span> About <span class="arrow">↗</span></a>
-        <a class="nav-item active" href="projects.html"><span class="num">03</span> Projects <span class="arrow">↗</span></a>
-        <a class="nav-item" href="kind-words.html"><span class="num">04</span> Kind Words <span class="arrow">↗</span></a>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Sushrut KM</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#work">Work</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="writing.html">Writing</a>
+        <a href="about.html">About</a>
+        <a href="kind-words.html">Kind words</a>
+        <a class="nav-cta" href="mailto:sushrutmishra27@gmail.com" data-contact>Get in touch</a>
       </nav>
-      <nav class="nav-group">
-        <div class="label">Resources</div>
-        <a class="nav-item" href="writing.html"><span class="num">05</span> Writing <span class="arrow">↗</span></a>
-        <a class="nav-item" href="toolkit.html"><span class="num">06</span> Skills &amp; Toolkit <span class="arrow">↗</span></a>
-        <a class="nav-item" href="reading.html"><span class="num">07</span> Reading List <span class="arrow">↗</span></a>
-      </nav>
-      <nav class="nav-group">
-        <div class="label">Connect</div>
-        <a class="nav-item" href="mailto:sushrutmishra27@gmail.com"><span class="num">08</span> Contact <span class="arrow">↗</span></a>
-        <a class="nav-item" href="https://www.linkedin.com/in/sushrutkm/" target="_blank" rel="noopener"><span class="num"></span> LinkedIn <span class="arrow">↗</span></a>
-        <a class="nav-item" href="https://x.com/SushrutKM" target="_blank" rel="noopener"><span class="num"></span> X <span class="arrow">↗</span></a>
-      </nav>
-      <div class="sidebar-footer">
-        <div class="theme-toggle" id="themeToggle">
-          <button data-theme-set="light" class="active">light</button>
-          <button data-theme-set="dark">dark</button>
-          <button data-theme-set="auto">auto</button>
-        </div>
-      </div>
-    </aside>
+    </div>
+  </header>
 
-    <main class="content">
+    <main class="page">
       <div class="wrap">
         <section class="page-head">
           <span class="kicker mono">// projects</span>
@@ -56,7 +40,7 @@
           <div class="pgrid">
 
             <a class="pcard" href="https://bito.ai" target="_blank" rel="noopener">
-              <div class="thumb"><svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0e1230"/><circle cx="60" cy="90" r="58" fill="#6c5ce7"/><path d="M60 32a58 58 0 0 1 0 116z" fill="#a29bfe"/><circle cx="150" cy="90" r="46" fill="#00cec9"/><path d="M150 44a46 46 0 0 0 0 92z" fill="#74b9ff"/><circle cx="245" cy="90" r="60" fill="#5b8cff"/><path d="M245 30a60 60 0 0 1 0 120z" fill="#a29bfe"/><circle cx="305" cy="90" r="34" fill="#00cec9"/></svg></div>
+              <div class="thumb scene" data-scene="bito"><canvas></canvas></div>
               <div class="pbody">
                 <div class="tags"><span class="tag">Content</span><span class="tag dev">SEO</span></div>
                 <h3>Content engine at Bito</h3>
@@ -66,7 +50,7 @@
             </a>
 
             <a class="pcard" href="https://devable.ai/case-studies" target="_blank" rel="noopener">
-              <div class="thumb"><svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0b1020"/><circle cx="70" cy="64" r="56" fill="#ff7a18"/><path d="M70 8a56 56 0 0 1 56 56H70Z" fill="#ff3d68"/><circle cx="200" cy="120" r="62" fill="#2b3bff"/><path d="M200 58a62 62 0 0 1 62 62H200Z" fill="#ff3d68"/><circle cx="280" cy="48" r="40" fill="#ffd23f"/><circle cx="120" cy="150" r="26" fill="#ff7a18"/></svg></div>
+              <div class="thumb scene" data-scene="devable"><canvas></canvas></div>
               <div class="pbody">
                 <div class="tags"><span class="tag">GTM</span><span class="tag dev">Growth</span></div>
                 <h3>GTM &amp; growth at Devable.ai</h3>
@@ -76,7 +60,7 @@
             </a>
 
             <a class="pcard" href="https://vcmedialabs.com" target="_blank" rel="noopener">
-              <div class="thumb"><svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#14112e"/><circle cx="60" cy="60" r="34" fill="#ff6ec7"/><circle cx="60" cy="60" r="17" fill="#7b2ff7"/><path d="M115 40q22 24 44 0t44 0" stroke="#f5b0ff" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="215" y="38" width="44" height="44" rx="10" fill="#9b5de5" transform="rotate(15 237 60)"/><circle cx="275" cy="135" r="30" fill="#f107a3"/><g fill="#ffd23f"><circle cx="150" cy="120" r="8"/><circle cx="185" cy="150" r="8"/><circle cx="110" cy="148" r="8"/></g><path d="M40 122l18 18M58 122l-18 18" stroke="#5bffb0" stroke-width="6" stroke-linecap="round"/></svg></div>
+              <div class="thumb scene" data-scene="impressions"><canvas></canvas></div>
               <div class="pbody">
                 <div class="tags"><span class="tag">Founder</span><span class="tag dev">Agency</span></div>
                 <h3>VCMedia Labs, my agency (2023 to 2026)</h3>
@@ -94,7 +78,7 @@
           <div class="pgrid">
 
             <a class="pcard" href="https://www.testmuai.com/jest/" target="_blank" rel="noopener">
-              <div class="thumb"><svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#062a25"/><g fill="none" stroke-width="11" stroke-linecap="round"><path d="M30 160a120 120 0 0 1 120-120" stroke="#00b894"/><path d="M62 160a88 88 0 0 1 88-88" stroke="#b8f24d"/><path d="M94 160a56 56 0 0 1 56-56" stroke="#00cec9"/></g><circle cx="245" cy="74" r="48" fill="#b8f24d"/><path d="M225 74l13 13 26-28" stroke="#062a25" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="290" cy="145" r="22" fill="#00cec9"/></svg></div>
+              <div class="thumb scene" data-scene="w-test"><canvas></canvas></div>
               <div class="pbody">
                 <div class="tags"><span class="tag">SEO</span><span class="tag dev">Testing</span></div>
                 <h3>Technical writing for LambdaTest (now TestMu AI)</h3>
@@ -104,7 +88,7 @@
             </a>
 
             <a class="pcard" href="https://hutte.io/trails/author/sushrut/" target="_blank" rel="noopener">
-              <div class="thumb"><svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1a1030"/><g stroke-width="9" fill="none" stroke-linecap="round"><path d="M-10 60q40-32 80 0t80 0 80 0 80 0" stroke="#ff7b54"/><path d="M-10 102q40-32 80 0t80 0 80 0 80 0" stroke="#ff5d8f"/><path d="M-10 144q40-32 80 0t80 0 80 0 80 0" stroke="#9b5de5"/></g><circle cx="240" cy="70" r="34" fill="none" stroke="#ffd23f" stroke-width="10"/><path d="M263 93l24 24" stroke="#ffd23f" stroke-width="10" stroke-linecap="round"/></svg></div>
+              <div class="thumb scene" data-scene="w-flow"><canvas></canvas></div>
               <div class="pbody">
                 <div class="tags"><span class="tag">SEO</span><span class="tag dev">Technical writing</span></div>
                 <h3>Technical content &amp; SEO at Hutte.io</h3>
@@ -114,7 +98,7 @@
             </a>
 
             <a class="pcard" href="https://devbytes.co.in/" target="_blank" rel="noopener">
-              <div class="thumb"><svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#07152e"/><circle cx="64" cy="62" r="46" fill="#2f80ed"/><rect x="150" y="22" width="80" height="80" rx="12" fill="#56ccf2"/><path d="M252 22h60v60a60 60 0 0 1-60-60z" fill="#3a0ca3"/><circle cx="104" cy="142" r="36" fill="#56ccf2"/><path d="M180 112h72v72z" fill="#2f80ed"/><circle cx="292" cy="142" r="26" fill="#56ccf2"/></svg></div>
+              <div class="thumb scene" data-scene="w-traffic"><canvas></canvas></div>
               <div class="pbody">
                 <div class="tags"><span class="tag">News</span><span class="tag dev">Developer</span></div>
                 <h3>Technical news writing at DevBytes</h3>
@@ -124,7 +108,7 @@
             </a>
 
             <a class="pcard" href="https://gamma.app/docs/How-we-helped-our-client-add-10000-followers-and-get-1088000-impr-llbd7pjuszm9c33" target="_blank" rel="noopener">
-              <div class="thumb"><svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#101018"/><circle cx="60" cy="68" r="40" fill="#ff6ec7"/><path d="M115 42q26 26 52 0" stroke="#fff35b" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="200" y="30" width="48" height="48" rx="12" fill="#5bffb0" transform="rotate(-12 224 54)"/><circle cx="284" cy="62" r="26" fill="#ffa45b"/><g fill="#74b9ff"><circle cx="150" cy="120" r="9"/><circle cx="118" cy="150" r="9"/><circle cx="182" cy="150" r="9"/></g><circle cx="250" cy="135" r="30" fill="none" stroke="#fff35b" stroke-width="8"/><path d="M40 138h20M50 128v20" stroke="#ff6ec7" stroke-width="7" stroke-linecap="round"/></svg></div>
+              <div class="thumb scene" data-scene="chirag"><canvas></canvas></div>
               <div class="pbody">
                 <div class="tags"><span class="tag">Case study</span><span class="tag dev">Personal brand</span></div>
                 <h3>Chirag, founder-brand growth</h3>
@@ -134,7 +118,7 @@
             </a>
 
             <a class="pcard" href="https://gamma.app/docs/Case-Study-Jake-How-we-helped-our-client-add-an-extra-22500-worth-hf5x8xq8pkvy4tj" target="_blank" rel="noopener">
-              <div class="thumb"><svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1a0b2e"/><circle cx="92" cy="92" r="66" fill="#5a189a"/><circle cx="92" cy="92" r="42" fill="#c77dff"/><path d="M92 66v52M104 78c-3-4-8-5-12-5-6 0-10 3-10 8s5 6 11 8 11 3 11 8-5 8-11 8c-5 0-9-2-12-5" stroke="#1a0b2e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="225" cy="52" r="34" fill="#e0aaff"/><rect x="252" y="108" width="64" height="72" rx="10" fill="#7b2ff7"/><circle cx="288" cy="64" r="16" fill="#c77dff"/></svg></div>
+              <div class="thumb scene" data-scene="jake"><canvas></canvas></div>
               <div class="pbody">
                 <div class="tags"><span class="tag">Case study</span><span class="tag dev">Pipeline</span></div>
                 <h3>Jake, Pilot West</h3>
@@ -144,7 +128,7 @@
             </a>
 
             <a class="pcard" href="https://gamma.app/docs/90-demos-40-prospects-on-the-waitlist-3M-deal-amount-and-7-enterp-oe1ivrfd43u9eh5" target="_blank" rel="noopener">
-              <div class="thumb"><svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#06231f"/><path d="M120 36l62 31v62l-62 31-62-31V67z" fill="#118ab2"/><path d="M120 36l62 31-62 31-62-31z" fill="#ffe45b"/><path d="M120 98l62-31v62l-62 31z" fill="#06d6a0"/><path d="M252 104l38 19v38l-38 19-38-19v-38z" fill="#ffe45b"/><path d="M252 104l38 19-38 19-38-19z" fill="#06d6a0"/><circle cx="288" cy="48" r="20" fill="#118ab2"/></svg></div>
+              <div class="thumb scene" data-scene="virtu"><canvas></canvas></div>
               <div class="pbody">
                 <div class="tags"><span class="tag">Case study</span><span class="tag dev">Enterprise</span></div>
                 <h3>Virtu3D AI, a 3D AI startup</h3>
@@ -162,7 +146,7 @@
           <div class="pgrid">
 
             <a class="pcard" href="https://www.youtube.com/watch?v=485jyZgb8Kk" target="_blank" rel="noopener">
-              <div class="thumb"><svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1a0606"/><circle cx="105" cy="90" r="62" fill="#ff2e9a"/><circle cx="105" cy="90" r="34" fill="#ff7b00"/><g stroke="#ff5b5b" stroke-width="9" fill="none" stroke-linecap="round"><path d="M192 58a52 52 0 0 1 0 64"/><path d="M218 42a84 84 0 0 1 0 96"/><path d="M244 26a116 116 0 0 1 0 128"/></g><circle cx="58" cy="150" r="20" fill="#ffd23f"/></svg></div>
+              <div class="thumb"><img src="assets/web3conf-talk.jpg" alt="Sushrut speaking at Web3Conf India" loading="lazy" /></div>
               <div class="pbody">
                 <div class="tags"><span class="tag">Speaking</span><span class="tag dev">Web3</span></div>
                 <h3>Speaker, Web3Conf India</h3>
@@ -172,7 +156,7 @@
             </a>
 
             <div class="pcard">
-              <div class="thumb"><svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#04212b"/><circle cx="120" cy="90" r="72" fill="#00b4d8"/><path d="M100 54l64 36-64 36z" fill="#04212b"/><circle cx="248" cy="58" r="42" fill="#5bffd0"/><rect x="252" y="116" width="68" height="64" rx="10" fill="#7209b7"/><g fill="#5bffd0"><circle cx="284" cy="140" r="7"/><circle cx="306" cy="162" r="7"/></g></svg></div>
+              <div class="thumb"><img src="assets/bito-product.webp" alt="Bito AI Architect product" loading="lazy" /></div>
               <div class="pbody">
                 <div class="tags"><span class="tag">Video</span><span class="tag dev">Demos</span></div>
                 <h3>Product &amp; feature walkthroughs for Bito</h3>
@@ -215,11 +199,48 @@
             <p>If it involves marketing to developers (or shipping the thing too), I'd love to hear about it.</p>
             <a class="btn btn-primary" href="https://www.linkedin.com/in/sushrutkm/" target="_blank" rel="noopener">Let's talk →</a>
           </div>
-          <div class="foot-meta"><span class="mono">© 2026 Sushrut Mishra</span><span class="mono">built &amp; grown by me</span></div>
         </section>
       </div>
     </main>
-  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="f-lead">Let's work together.</div>
+          <p class="f-note">Head of Growth &amp; Content at Devable.ai. Always up for content, developer marketing, and growth that actually ships.</p>
+        </div>
+        <div>
+          <h4>Pages</h4>
+          <a href="index.html">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="writing.html">Writing</a>
+          <a href="about.html">About</a>
+          <a href="kind-words.html">Kind words</a>
+          <a href="toolkit.html">Skills &amp; toolkit</a>
+          <a href="reading.html">Reading list</a>
+        </div>
+        <div>
+          <h4>Elsewhere</h4>
+          <a href="https://www.linkedin.com/in/sushrutkm/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://x.com/SushrutKM" target="_blank" rel="noopener">X</a>
+          <a href="https://github.com/sushrutmishra27" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://sushrut27.substack.com/" target="_blank" rel="noopener">Substack</a>
+        </div>
+        <div>
+          <h4>Say hi</h4>
+          <a href="mailto:sushrutmishra27@gmail.com">sushrutmishra27@gmail.com</a>
+          <a href="https://sushrut27.substack.com/" target="_blank" rel="noopener">Developer Turned Marketer →</a>
+        </div>
+      </div>
+      <div class="foot-base">
+        <span>© 2026 Sushrut KM</span>
+        <span>designed &amp; coded by me</span>
+      </div>
+    </div>
+  </footer>
+
   <script src="script.js"></script>
+  <script src="cards.js"></script>
 </body>
 </html>
