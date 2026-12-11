@@ -37,9 +37,8 @@
     dlg.setAttribute('aria-labelledby', 'cdlgTitle');
     dlg.innerHTML =
       '<form method="dialog"><button class="cdlg-x" aria-label="Close">×</button></form>' +
-      '<p class="eyebrow">// get in touch</p>' +
-      '<h2 id="cdlgTitle">Pick whatever\'s easiest.</h2>' +
-      '<p class="cdlg-sub">Three ways in. I\'m most responsive on LinkedIn.</p>' +
+      '<h2 id="cdlgTitle">Get in touch</h2>' +
+      '<p class="cdlg-sub">Pick whichever is easiest. I reply fastest on LinkedIn.</p>' +
       opt(CONTACT.linkedin, ICON.li, 'DM me on LinkedIn', 'linkedin.com/in/sushrutkm', true) +
       opt(CONTACT.x, ICON.x, 'DM me on X', '@SushrutKM', true) +
       opt('mailto:' + CONTACT.email, ICON.mail, 'Drop me an email', CONTACT.email, false);
@@ -60,17 +59,73 @@
     targets.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
   }
 
-  // writing page: filter rows by source
+  // screenshot and quote walls: spread the cards over columns so every column ends on the same line.
+  // Images go to the shortest column, biggest first; every column also gets one text card, which stretches to take up the slack.
+  [].slice.call(document.querySelectorAll('.praise-grid')).forEach(function (grid) {
+    var items = [].slice.call(grid.children), cur = 0;
+    function layout() {
+      var n = window.innerWidth <= 600 ? 1 : window.innerWidth <= 860 ? 2 : 3;
+      if (n === cur) return;
+      cur = n;
+      grid.classList.add('balanced');
+      grid.style.setProperty('--n', n);
+      while (grid.firstChild) grid.removeChild(grid.firstChild);
+      var cols = [], i;
+      for (i = 0; i < n; i++) { var d = document.createElement('div'); d.className = 'pcol'; grid.appendChild(d); cols.push(d); }
+      items.forEach(function (it) { cols[0].appendChild(it); });
+      var h = items.map(function (it) { return it.offsetHeight + 18; });
+      var isText = items.map(function (it) { return it.classList.contains('grow'); });
+      // one text card per column first (they can stretch), then everything else, tallest first, into the shortest column
+      var byHeight = function (a, b) { return h[b] - h[a]; };
+      var all = items.map(function (_, k) { return k; });
+      var seeds = all.filter(function (k) { return isText[k]; }).sort(byHeight).slice(0, n);
+      var rest = all.filter(function (k) { return seeds.indexOf(k) < 0; }).sort(byHeight);
+      var tot = [], where = [];
+      for (i = 0; i < n; i++) tot.push(0);
+      seeds.forEach(function (k, c) { where[k] = c; tot[c] += h[k]; });
+      rest.forEach(function (k) {
+        var best = 0;
+        for (var c = 1; c < n; c++) if (tot[c] < tot[best]) best = c;
+        where[k] = best; tot[best] += h[k];
+      });
+      items.forEach(function (it, k) { cols[where[k]].appendChild(it); });
+    }
+    layout();
+    window.addEventListener('resize', layout);
+  });
+
+  // writing page: filter rows by source, and keep long lists folded until asked
   var chips = document.querySelectorAll('.chip[data-filter]');
   if (chips.length) {
-    var rows = document.querySelectorAll('.wrow[data-src]'), groups = document.querySelectorAll('.wgroup');
+    var rows = [].slice.call(document.querySelectorAll('.wrow[data-src]')), groups = [].slice.call(document.querySelectorAll('.wgroup'));
+    var LIMIT = 10, filter = 'all';
+    groups.forEach(function (g) {
+      [].slice.call(g.querySelectorAll('.wrow')).forEach(function (r, k) { if (k >= LIMIT) r.setAttribute('data-extra', ''); });
+      var btn = g.querySelector('.show-all');
+      if (btn) btn.addEventListener('click', function () { g.setAttribute('data-open', ''); apply(); });
+    });
+    function apply() {
+      groups.forEach(function (g) {
+        var open = g.hasAttribute('data-open'), shown = 0, folded = 0;
+        [].slice.call(g.querySelectorAll('.wrow')).forEach(function (r) {
+          var match = filter === 'all' || r.getAttribute('data-src') === filter;
+          var fold = filter === 'all' && !open && r.hasAttribute('data-extra');
+          r.hidden = !match || fold;
+          if (match && !fold) shown++;
+          if (match && fold) folded++;
+        });
+        g.hidden = !shown;
+        var btn = g.querySelector('.show-all');
+        if (btn) btn.hidden = !folded;
+      });
+    }
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
-        var f = chip.getAttribute('data-filter');
+        filter = chip.getAttribute('data-filter');
         chips.forEach(function (c) { var on = c === chip; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-        rows.forEach(function (r) { r.hidden = !(f === 'all' || r.getAttribute('data-src') === f); });
-        groups.forEach(function (g) { g.hidden = !g.querySelector('.wrow:not([hidden])'); });
+        apply();
       });
     });
+    apply();
   }
 })();

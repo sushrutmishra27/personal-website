@@ -253,6 +253,27 @@
     ctx.fillStyle = 'rgba(7,10,13,.45)'; rr(ctx, cx - 28, cy + 3, 54, 4, 2); ctx.fill(); rr(ctx, cx - 28, cy + 10, 34, 4, 2); ctx.fill();
   };
 
+  // AI search ranking: five brands in a list, the green one climbs from fifth to third and holds there
+  scenes['m-rank'] = function (ctx, t, W, H) {
+    var n = 5, rh = H * 0.115, gap = H * 0.045, top = (H - (n * rh + (n - 1) * gap)) / 2, x0 = W * 0.2, bw = W * 0.62;
+    var cyc = (t * 0.00014) % 1, pos = 4 - 2 * sstep(0.1, 0.55, cyc);
+    function row(slot, green) {
+      var y = top + slot * (rh + gap), w = bw * (0.98 - 0.13 * slot);
+      ctx.fillStyle = green ? greenA(0.92) : 'rgba(150,160,170,.24)';
+      rr(ctx, x0, y, w, rh, rh / 2); ctx.fill();
+      if (green) { ctx.fillStyle = 'rgba(7,10,13,.85)'; ctx.beginPath(); ctx.arc(x0 + rh / 2, y + rh / 2, rh * 0.22, 0, 6.2832); ctx.fill(); }
+    }
+    ctx.font = '600 ' + Math.max(8, Math.round(rh * 0.52)) + 'px "JetBrains Mono", ui-monospace, monospace';
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'right';
+    for (var s = 0; s < n; s++) {
+      ctx.fillStyle = (s === 2 && pos < 2.1) ? '#43e58f' : 'rgba(150,160,170,.6)';
+      ctx.fillText('#' + (s + 1), x0 - 9, top + s * (rh + gap) + rh / 2 + 0.5);
+    }
+    for (var g = 0; g < 4; g++) row(g + Math.min(1, Math.max(0, g - pos + 1)), false);
+    row(pos, true);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  };
+
   /* ---------- playful mini-scenes for Writing cards (flat, lively) ---------- */
   function rr(ctx, x, y, w, h, r) {
     ctx.beginPath();
