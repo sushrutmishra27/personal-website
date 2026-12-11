@@ -216,6 +216,43 @@
     ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(px, py, 9, 0, 6.2832); ctx.fill();
   };
 
+  // Hutte: monthly organic traffic as towers, 1.2K at the start to 19K at the end
+  scenes.hutte = function (ctx, t, W, H) {
+    var u = H / 17, n = 8, base = H * 0.86, first, last;
+    for (var k = 0; k < n; k++) {
+      var o = { cx: W * (0.15 + k * 0.1), cy: base + Math.sin(t * 0.0015 + k * 0.6) * 1.5, u: u };
+      var h = 0.5 * Math.pow(10.5, k / (n - 1)) * (0.97 + 0.03 * Math.sin(t * 0.002 + k));
+      ditherBox(ctx, o, 0, 0, 1.0, 1.0, h, t, { step: 0.34, dot: 1.6, greenAll: k === n - 1, ph: k });
+      if (k === 0) first = [o.cx, iso(o, 0.5, 0.5, h)[1]];
+      if (k === n - 1) last = [o.cx, iso(o, 0.5, 0.5, h)[1]];
+    }
+    towerLabel(ctx, first[0], first[1], H * 0.56, '1.2K', 'visits/mo', false);
+    towerLabel(ctx, last[0], last[1], H * 0.2, '19K', 'visits/mo', true);
+  };
+
+  // The viral tweet: one post in the middle, ripples going out, 27 outlets lighting up as each ripple reaches them
+  scenes['m-viral'] = function (ctx, t, W, H) {
+    var cx = W * 0.5, cy = H * 0.52, i, r, ks = [];
+    for (r = 0; r < 3; r++) {
+      var k = (t * 0.00032 + r / 3) % 1; ks.push(k);
+      ctx.strokeStyle = greenA(0.4 * (1 - k)); ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.ellipse(cx, cy, Math.max(1, k * W * 0.5), Math.max(1, k * H * 0.48), 0, 0, 6.2832); ctx.stroke();
+    }
+    for (i = 0; i < 27; i++) {
+      var ring = i < 10 ? 0 : 1, cnt = ring ? 17 : 10, idx = ring ? i - 10 : i;
+      var a = idx / cnt * 6.2832 + ring * 0.2 + t * 0.00005 * (ring ? -1 : 1);
+      var x = cx + Math.cos(a) * W * (ring ? 0.42 : 0.27), y = cy + Math.sin(a) * H * (ring ? 0.38 : 0.25);
+      var dist = ring ? 0.82 : 0.54, glow = 0;
+      for (r = 0; r < 3; r++) glow = Math.max(glow, 1 - Math.abs(ks[r] - dist - 0.06) / 0.12);
+      ctx.fillStyle = glow > 0 ? greenA(0.35 + 0.65 * glow) : 'rgba(160,168,176,.5)';
+      rr(ctx, x - 6, y - 4, 12, 8, 2.5); ctx.fill();
+    }
+    ctx.fillStyle = 'rgba(236,240,244,.96)'; rr(ctx, cx - 36, cy - 19, 72, 38, 8); ctx.fill();
+    ctx.fillStyle = 'rgba(7,10,13,.9)'; ctx.beginPath(); ctx.arc(cx - 23, cy - 6, 5.5, 0, 6.2832); ctx.fill();
+    rr(ctx, cx - 12, cy - 10, 36, 4.5, 2); ctx.fill();
+    ctx.fillStyle = 'rgba(7,10,13,.45)'; rr(ctx, cx - 28, cy + 3, 54, 4, 2); ctx.fill(); rr(ctx, cx - 28, cy + 10, 34, 4, 2); ctx.fill();
+  };
+
   /* ---------- playful mini-scenes for Writing cards (flat, lively) ---------- */
   function rr(ctx, x, y, w, h, r) {
     ctx.beginPath();
@@ -394,10 +431,10 @@
     ctx.beginPath(); ctx.moveTo(bx - W * 0.012, baseY); ctx.lineTo(bx + hs.length * bg, baseY); ctx.stroke();
   };
 
-  /* ---------- HOME HERO: a halftone mountain range, ink on paper ----------
-     Six ridge layers drift past a fixed dot lattice at different speeds, so the
-     range keeps moving with real depth. The peaks get taller to the right, and
-     one green line walks a ridge left to right: the growth curve. */
+  /* ---------- HOME HERO: halftone bar charts and one growth curve ----------
+     Five layers of bar charts slide past a fixed dot lattice at different speeds,
+     each bar breathing up and down. Over them runs the growth curve with the four
+     stops content actually makes: ship it, rank it, get cited, book pipeline. */
   function hash2(i, j) { var n = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return n - Math.floor(n); }
   function vnoise(x, y) {
     var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
@@ -406,57 +443,60 @@
     return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
   }
   function sstep(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
-
-  var HN = 6, HK = 3;                                   // layers, and the one that carries the green line
   function ridge1(i, u) {
     var a = 1 - Math.abs(2 * vnoise(u, i * 3.1 + 0.5) - 1);
     var b = 1 - Math.abs(2 * vnoise(u * 2.3, i * 5.7 + 9.5) - 1);
-    var c = 1 - Math.abs(2 * vnoise(u * 5.1, i * 1.3 + 4.5) - 1);
-    return Math.pow(a * 0.62 + b * 0.27 + c * 0.11, 1.3);
+    return Math.pow(a * 0.7 + b * 0.3, 1.2);
   }
-  function crestY(i, x, t, W, H) {
-    var k = i / (HN - 1), f = 0.0021 * (1 + 0.4 * i), p = x / W;
-    var g = 0.72 - 0.4 * k;                              // how much this layer follows the growth trend
-    var env = (1 - g) + g * sstep(-0.05, 0.8, p) * (1 - 0.22 * sstep(0.9, 1.06, p));
-    var base = H * (0.5 + 0.1 * i), amp = H * (0.5 - 0.058 * i);
-    return base - amp * env * ridge1(i, (x + t * (0.0035 + 0.0042 * i)) * f + i * 37.7);
+
+  var HN = 5, BAR = { tone: 1, edge: 0, gap: 0 };
+  function barCrest(i, x, t, W, H) {
+    var k = i / (HN - 1), bw = 24 + 10 * i, f = 0.0019 * (1 + 0.35 * i);
+    var shift = t * (0.0035 + 0.004 * i) + i * 517, xb = x + shift;
+    var bi = Math.floor(xb / bw), within = xb - bi * bw;
+    var base = H * (0.58 + 0.105 * i), amp = H * (0.46 - 0.05 * i);
+    BAR.tone = 0.5 + 0.5 * hash2(bi, i * 7 + 1);
+    BAR.edge = within > bw - 6 ? 1 : 0;                  // the bar's shaded side
+    BAR.gap = within < 5 ? 1 : 0;                        // the slot between bars
+    if (BAR.gap) return base;
+    var p = ((bi + 0.5) * bw - shift) / W, g = 0.82 - 0.36 * k;
+    var env = (1 - g) + g * sstep(-0.05, 0.9, p);        // taller to the right: growth
+    var breathe = 0.84 + 0.16 * Math.sin(t * 0.0012 + bi * 1.7 + i * 2.1);
+    return base - H * 0.025 - amp * env * ridge1(i, (bi + 0.5) * bw * f + i * 37.7) * breathe;
   }
+  function growthY(p, t, H) { return H * (0.93 - 0.6 * Math.pow(p, 2.1)) + Math.sin(p * 9 + t * 0.0006) * H * 0.01; }
+
+  var STOPS = [[0.1, 'ship the content', 'ship'], [0.36, 'rank on Google', 'rank'], [0.61, 'get cited by AI', 'get cited'], [0.85, 'book the pipeline', 'pipeline']];
 
   scenes.hero = function (ctx, t, W, H) {
-    var g = W > 1000 ? 5 : 4, dot = W > 1000 ? 1.75 : 1.5;
+    var g = W > 1000 ? 5 : 4, dot = W > 1000 ? 1.75 : 1.5, big = g * 0.76;
     var cols = Math.ceil(W / g) + 1, rows = Math.ceil(H / g) + 1;
-    var cy = new Float32Array(HN), prev = new Float32Array(HN), sh = new Float32Array(HN);
-    var fade = H * 0.075, line = [], c, r, i, x, y, d, dens;
+    var cy = new Float32Array(HN), tn = new Float32Array(HN), ed = new Uint8Array(HN), gp = new Uint8Array(HN);
+    var fade = H * 0.085, c, r, i, x, y, d, dens, R;
 
-    for (i = 0; i < HN; i++) prev[i] = crestY(i, -g, t, W, H);
-    var big = g * 0.76, R;
     ctx.fillStyle = 'rgba(17,18,20,.9)';
     ctx.beginPath();
     for (c = 0; c < cols; c++) {
       x = c * g;
       var top = 1e9;
       for (i = 0; i < HN; i++) {
-        cy[i] = crestY(i, x, t, W, H);
-        sh[i] = Math.min(1, Math.max(0, 0.5 + (cy[i] - prev[i]) / (g * 1.4) * 0.5));   // 1 = falling away from the light
-        prev[i] = cy[i];
+        cy[i] = barCrest(i, x, t, W, H); tn[i] = BAR.tone; ed[i] = BAR.edge; gp[i] = BAR.gap;
         if (cy[i] < top) top = cy[i];
       }
-      var vis = true;
-      for (i = HK + 1; i < HN; i++) if (cy[i] <= cy[HK] + 1.5) { vis = false; break; }
-      line.push(vis ? cy[HK] : NaN);
-
       for (r = Math.max(0, Math.floor(top / g)); r < rows; r++) {
         y = r * g + g * 0.5;
         for (i = HN - 1; i >= 0; i--) if (y >= cy[i]) break;
         if (i < 0) continue;
         d = y - cy[i];
-        var tone = 0.13 + 0.87 * Math.pow(i / (HN - 1), 1.25);
-        dens = tone * (0.15 + 0.85 * Math.exp(-d / fade)) * (0.3 + 1.05 * sh[i]);
-        if (d < g) dens = Math.max(dens, 0.34 + 0.6 * tone);                             // a firm crest line
-        if (dens < 0.42) {                                                               // light tones: sparse small dots
+        var tone = 0.14 + 0.86 * Math.pow(i / (HN - 1), 1.2);
+        dens = tone * (0.2 + 0.8 * Math.exp(-d / fade)) * (0.5 + 0.62 * tn[i]);
+        if (ed[i]) dens *= 1.55;
+        if (gp[i]) dens *= 0.45;
+        else if (d < g) dens = Math.max(dens, 0.36 + 0.6 * tone);                        // a firm top edge
+        if (dens < 0.42) {
           if (dens / 0.42 < bayer(c, r)) continue;
           ctx.rect(x - dot / 2, y - dot / 2, dot, dot);
-        } else {                                                                         // dark tones: dots swell
+        } else {
           R = (dot + (big - dot) * Math.min(1, (dens - 0.42) / 0.5)) / 2;
           ctx.moveTo(x + R, y); ctx.arc(x, y, R, 0, 6.2832);
         }
@@ -464,25 +504,38 @@
     }
     ctx.fill();
 
-    // the growth line: follows one ridge, tucked behind any nearer hill
-    ctx.strokeStyle = '#0b8f63'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    var open = false;
-    ctx.beginPath();
-    for (c = 0; c < line.length; c++) {
-      if (line[c] !== line[c]) { open = false; continue; }
-      if (open) ctx.lineTo(c * g, line[c] - 1); else { ctx.moveTo(c * g, line[c] - 1); open = true; }
-    }
-    ctx.stroke();
-    var pos = ((t * 0.00006) % 1) * (line.length - 2), pi = Math.floor(pos), pf = pos - pi;
-    var ya = line[pi], yb = line[pi + 1];
-    if (ya === ya && yb === yb) {
-      var px = (pi + pf) * g, py = ya + (yb - ya) * pf - 1;
-      var gl = ctx.createRadialGradient(px, py, 0, px, py, 14);
-      gl.addColorStop(0, 'rgba(18,190,128,.8)'); gl.addColorStop(1, 'rgba(18,190,128,0)');
-      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(px, py, 14, 0, 6.2832); ctx.fill();
-      ctx.fillStyle = '#0b8f63'; ctx.beginPath(); ctx.arc(px, py, 4, 0, 6.2832); ctx.fill();
-      ctx.fillStyle = '#f3f2ee'; ctx.beginPath(); ctx.arc(px, py, 1.5, 0, 6.2832); ctx.fill();
-    }
+    // the growth curve: a paper halo first so it stays readable over the dots
+    var n = 90, k, px, py;
+    function trace() { ctx.beginPath(); for (k = 0; k <= n; k++) { px = k / n * W; py = growthY(k / n, t, H); if (k) ctx.lineTo(px, py); else ctx.moveTo(px, py); } }
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    trace(); ctx.strokeStyle = 'rgba(243,242,238,.92)'; ctx.lineWidth = 8; ctx.stroke();
+    trace(); ctx.strokeStyle = '#0b8f63'; ctx.lineWidth = 2.6; ctx.stroke();
+
+    var pos = (t * 0.00007) % 1, small = W < 700;
+    ctx.font = '600 ' + (small ? 10 : 11.5) + 'px "JetBrains Mono", ui-monospace, monospace';
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    STOPS.forEach(function (st, idx) {
+      var sx = st[0] * W, sy = growthY(st[0], t, H), on = pos >= st[0] - 0.01 && pos < st[0] + 0.17;
+      var label = '0' + (idx + 1) + '  ' + (small ? st[2] : st[1]);
+      var tw = ctx.measureText(label).width, pw = tw + 22, ph = small ? 22 : 26;
+      var bx = Math.min(W - pw - 8, Math.max(8, sx - pw / 2)), by = sy - ph - 16;
+      ctx.strokeStyle = on ? '#0b8f63' : 'rgba(17,18,20,.5)'; ctx.lineWidth = 1.2; ctx.setLineDash([2, 3]);
+      ctx.beginPath(); ctx.moveTo(sx, by + ph); ctx.lineTo(sx, sy - 6); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = on ? '#111214' : 'rgba(251,250,248,.97)';
+      rr(ctx, bx, by, pw, ph, 8); ctx.fill();
+      ctx.strokeStyle = on ? '#111214' : 'rgba(17,18,20,.28)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = on ? '#43e58f' : '#111214'; ctx.fillText(label, bx + 11, by + ph / 2 + 0.5);
+      ctx.fillStyle = '#f3f2ee'; ctx.beginPath(); ctx.arc(sx, sy, 5.5, 0, 6.2832); ctx.fill();
+      ctx.strokeStyle = '#0b8f63'; ctx.lineWidth = 2.2; ctx.stroke();
+      if (on) { ctx.fillStyle = '#0b8f63'; ctx.beginPath(); ctx.arc(sx, sy, 2.4, 0, 6.2832); ctx.fill(); }
+    });
+
+    px = pos * W; py = growthY(pos, t, H);
+    var gl = ctx.createRadialGradient(px, py, 0, px, py, 15);
+    gl.addColorStop(0, 'rgba(18,190,128,.8)'); gl.addColorStop(1, 'rgba(18,190,128,0)');
+    ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(px, py, 15, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = '#0b8f63'; ctx.beginPath(); ctx.arc(px, py, 4.2, 0, 6.2832); ctx.fill();
+    ctx.textBaseline = 'alphabetic';
   };
   scenes.hero.fps = 30;
 
