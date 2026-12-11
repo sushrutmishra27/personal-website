@@ -1,6 +1,7 @@
 /* ============================================================
-   Isometric dot-matrix card scenes - dark stage, green signal.
-   Pure canvas, continuous motion. No dependencies.
+   Dot-matrix scenes: isometric card art, flat mini scenes, and
+   the ink terrain in the home hero. Pure canvas, continuous
+   motion, no dependencies. Any .scene[data-scene] gets a loop.
    ============================================================ */
 (function () {
   var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -115,8 +116,9 @@
     var oB = { cx: W * 0.66, cy: H * 0.87 + Math.sin(t * 0.0016 + 1.1) * 2.0, u: u };
     var scanZ = (((t * 0.00020) % 1) + 1) % 1 * (hB + 1.4);
     ditherBox(ctx, oB, 0, 0, 2.3, 2.3, hB, t, { ph: 1.3, scanZ: scanZ, band: 0.9 });
-    towerLabel(ctx, oA.cx, iso(oA, 1.15, 1.15, hA)[1], H * 0.19, '51.9%', 'base agent', false);
-    towerLabel(ctx, oB.cx, iso(oB, 1.15, 1.15, hB)[1], H * 0.19, '70.1%', '+ AI Architect', true);
+    var tight = W < 250;                                 // small thumbnails get shorter captions
+    towerLabel(ctx, oA.cx, iso(oA, 1.15, 1.15, hA)[1], H * 0.19, '51.9%', tight ? 'base' : 'base agent', false);
+    towerLabel(ctx, oB.cx, iso(oB, 1.15, 1.15, hB)[1], H * 0.19, '70.1%', tight ? '+ Architect' : '+ AI Architect', true);
   };
 
   // Devable: central query node -> 4 channel pads, pulsing wires
@@ -302,6 +304,188 @@
     }
   };
 
+  /* ---------- project thumbnails (flat, same language as the writing scenes) ---------- */
+
+  // VCMedia Labs: an agency hub with 15 client nodes in orbit, each one lighting up in turn
+  scenes['m-agency'] = function (ctx, t, W, H) {
+    var cx = W * 0.5, cy = H * 0.52, n = 15, rx = W * 0.34, ry = H * 0.32;
+    var lit = Math.floor(t * 0.0022) % n, rot = t * 0.00012;
+    for (var i = 0; i < n; i++) {
+      var a = rot + i / n * 6.2832, x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry;
+      var on = i === lit;
+      ctx.strokeStyle = on ? greenA(0.55) : 'rgba(150,160,170,.13)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+      ctx.fillStyle = on ? greenA(0.95) : 'rgba(170,178,186,.62)';
+      ctx.beginPath(); ctx.arc(x, y, on ? 4.6 : 3.2, 0, 6.2832); ctx.fill();
+      if (on) {
+        var k = (t * 0.0022) % 1, px = cx + (x - cx) * k, py = cy + (y - cy) * k;
+        var g = ctx.createRadialGradient(px, py, 0, px, py, 7); g.addColorStop(0, greenA(1)); g.addColorStop(1, greenA(0));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, 7, 0, 6.2832); ctx.fill();
+      }
+    }
+    ctx.fillStyle = 'rgba(232,238,244,.92)'; rr(ctx, cx - 9, cy - 9, 18, 18, 5); ctx.fill();
+    ctx.fillStyle = 'rgba(7,10,13,.9)'; rr(ctx, cx - 4, cy - 4, 8, 8, 2); ctx.fill();
+  };
+
+  // DevBytes: a feed of short news cards scrolling up, the fresh one tagged green
+  scenes['m-news'] = function (ctx, t, W, H) {
+    var cw = W * 0.56, ch = H * 0.2, gap = H * 0.07, x = (W - cw) / 2, pitch = ch + gap;
+    var off = (t * 0.018) % pitch, widths = [0.82, 0.6, 0.74, 0.5, 0.68];
+    for (var i = -1; i < 5; i++) {
+      var y = H * 0.1 + i * pitch - off + pitch;
+      var idx = (((i + Math.floor(t * 0.018 / pitch)) % 5) + 5) % 5;
+      var edge = Math.min(1, Math.max(0, Math.min(y + ch, H - y) / (H * 0.3)));
+      ctx.globalAlpha = edge;
+      ctx.strokeStyle = 'rgba(150,160,170,.3)'; ctx.lineWidth = 1; ctx.fillStyle = 'rgba(20,26,32,.9)';
+      rr(ctx, x, y, cw, ch, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = idx === 0 ? greenA(0.9) : 'rgba(150,160,170,.55)';
+      rr(ctx, x + 10, y + ch * 0.24, 22, 5, 2.5); ctx.fill();
+      ctx.fillStyle = 'rgba(190,198,206,.5)';
+      rr(ctx, x + 10, y + ch * 0.58, (cw - 20) * widths[idx], 5, 2.5); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  };
+
+  // GitHub side projects: a contribution grid with a green sweep moving across it
+  scenes['m-code'] = function (ctx, t, W, H) {
+    var rows = 6, cell = Math.min(H * 0.105, W / 26), gap = cell * 0.34, cols = Math.floor((W * 0.84) / (cell + gap));
+    var x0 = (W - cols * (cell + gap) + gap) / 2, y0 = (H - rows * (cell + gap) + gap) / 2;
+    var sweep = ((t * 0.0045) % (cols + 8)) - 4;
+    for (var c = 0; c < cols; c++) for (var r = 0; r < rows; r++) {
+      var n = Math.sin(c * 12.9898 + r * 78.233) * 43758.5453; n = n - Math.floor(n);
+      var lvl = n > 0.78 ? 0.85 : n > 0.55 ? 0.5 : n > 0.3 ? 0.22 : 0;
+      var d = Math.abs(c - sweep), boost = d < 3 ? (1 - d / 3) : 0;
+      var a = Math.min(1, lvl + boost * 0.7);
+      ctx.fillStyle = a > 0.04 ? greenA(0.12 + a * 0.85) : 'rgba(150,160,170,.12)';
+      rr(ctx, x0 + c * (cell + gap), y0 + r * (cell + gap), cell, cell, cell * 0.24); ctx.fill();
+    }
+  };
+
+  // About band: code on the left turns into a growth chart on the right
+  scenes.devmark = function (ctx, t, W, H) {
+    var lx = W * 0.07, lw = W * 0.24, y0 = H * 0.3, gap = H * 0.105, lh = Math.max(4, H * 0.028);
+    var widths = [0.5, 0.86, 0.7, 0.42, 0.78, 0.58], indent = [0, 1, 1, 2, 1, 0];
+    var typed = (t * 0.0011) % (widths.length + 2.2), i, w;
+    for (i = 0; i < widths.length; i++) {
+      var k = Math.min(1, Math.max(0, typed - i)), ix = lx + indent[i] * W * 0.022;
+      if (k <= 0) continue;
+      w = lw * widths[i] * k;
+      ctx.fillStyle = i === 1 || i === 4 ? greenA(0.6) : 'rgba(160,168,176,.5)';
+      rr(ctx, ix, y0 + i * gap, Math.max(3, w), lh, lh / 2); ctx.fill();
+      if (k < 1 && Math.sin(t * 0.012) > 0) { ctx.fillStyle = 'rgba(236,240,244,.9)'; ctx.fillRect(ix + w + 3, y0 + i * gap - 2, 2, lh + 4); }
+    }
+    [0.38, 0.5, 0.62].forEach(function (yy, n) { wire(ctx, [W * 0.385, H * yy], [W * 0.6, H * 0.5], t, n * 0.33, 0.0005); });
+    var bx = W * 0.64, bw = W * 0.032, bg = W * 0.05, baseY = H * 0.8, hs = [0.14, 0.2, 0.19, 0.3, 0.41, 0.52], tops = [];
+    for (i = 0; i < hs.length; i++) {
+      var h = H * hs[i] * (0.8 + 0.2 * Math.sin(t * 0.0016 + i * 0.9));
+      ctx.fillStyle = i >= hs.length - 2 ? greenA(0.85) : 'rgba(150,160,170,.5)';
+      rr(ctx, bx + i * bg, baseY - h, bw, h, 3); ctx.fill();
+      tops.push([bx + i * bg + bw / 2, baseY - h - H * 0.07]);
+    }
+    ctx.strokeStyle = greenA(0.7); ctx.lineWidth = 1.8; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(tops[0][0], tops[0][1]);
+    for (i = 1; i < tops.length; i++) ctx.lineTo(tops[i][0], tops[i][1]);
+    ctx.stroke();
+    var seg = (t * 0.001) % (tops.length - 1), si = Math.floor(seg), f = seg - si, pa = tops[si], pb = tops[si + 1] || tops[si];
+    var px = pa[0] + (pb[0] - pa[0]) * f, py = pa[1] + (pb[1] - pa[1]) * f;
+    var g = ctx.createRadialGradient(px, py, 0, px, py, 8); g.addColorStop(0, greenA(1)); g.addColorStop(1, greenA(0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, 8, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = 'rgba(120,130,140,.35)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(bx - W * 0.012, baseY); ctx.lineTo(bx + hs.length * bg, baseY); ctx.stroke();
+  };
+
+  /* ---------- HOME HERO: a halftone mountain range, ink on paper ----------
+     Six ridge layers drift past a fixed dot lattice at different speeds, so the
+     range keeps moving with real depth. The peaks get taller to the right, and
+     one green line walks a ridge left to right: the growth curve. */
+  function hash2(i, j) { var n = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return n - Math.floor(n); }
+  function vnoise(x, y) {
+    var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    var a = hash2(xi, yi), b = hash2(xi + 1, yi), c = hash2(xi, yi + 1), d = hash2(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  function sstep(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+
+  var HN = 6, HK = 3;                                   // layers, and the one that carries the green line
+  function ridge1(i, u) {
+    var a = 1 - Math.abs(2 * vnoise(u, i * 3.1 + 0.5) - 1);
+    var b = 1 - Math.abs(2 * vnoise(u * 2.3, i * 5.7 + 9.5) - 1);
+    var c = 1 - Math.abs(2 * vnoise(u * 5.1, i * 1.3 + 4.5) - 1);
+    return Math.pow(a * 0.62 + b * 0.27 + c * 0.11, 1.3);
+  }
+  function crestY(i, x, t, W, H) {
+    var k = i / (HN - 1), f = 0.0021 * (1 + 0.4 * i), p = x / W;
+    var g = 0.72 - 0.4 * k;                              // how much this layer follows the growth trend
+    var env = (1 - g) + g * sstep(-0.05, 0.8, p) * (1 - 0.22 * sstep(0.9, 1.06, p));
+    var base = H * (0.5 + 0.1 * i), amp = H * (0.5 - 0.058 * i);
+    return base - amp * env * ridge1(i, (x + t * (0.0035 + 0.0042 * i)) * f + i * 37.7);
+  }
+
+  scenes.hero = function (ctx, t, W, H) {
+    var g = W > 1000 ? 5 : 4, dot = W > 1000 ? 1.75 : 1.5;
+    var cols = Math.ceil(W / g) + 1, rows = Math.ceil(H / g) + 1;
+    var cy = new Float32Array(HN), prev = new Float32Array(HN), sh = new Float32Array(HN);
+    var fade = H * 0.075, line = [], c, r, i, x, y, d, dens;
+
+    for (i = 0; i < HN; i++) prev[i] = crestY(i, -g, t, W, H);
+    var big = g * 0.76, R;
+    ctx.fillStyle = 'rgba(17,18,20,.9)';
+    ctx.beginPath();
+    for (c = 0; c < cols; c++) {
+      x = c * g;
+      var top = 1e9;
+      for (i = 0; i < HN; i++) {
+        cy[i] = crestY(i, x, t, W, H);
+        sh[i] = Math.min(1, Math.max(0, 0.5 + (cy[i] - prev[i]) / (g * 1.4) * 0.5));   // 1 = falling away from the light
+        prev[i] = cy[i];
+        if (cy[i] < top) top = cy[i];
+      }
+      var vis = true;
+      for (i = HK + 1; i < HN; i++) if (cy[i] <= cy[HK] + 1.5) { vis = false; break; }
+      line.push(vis ? cy[HK] : NaN);
+
+      for (r = Math.max(0, Math.floor(top / g)); r < rows; r++) {
+        y = r * g + g * 0.5;
+        for (i = HN - 1; i >= 0; i--) if (y >= cy[i]) break;
+        if (i < 0) continue;
+        d = y - cy[i];
+        var tone = 0.13 + 0.87 * Math.pow(i / (HN - 1), 1.25);
+        dens = tone * (0.15 + 0.85 * Math.exp(-d / fade)) * (0.3 + 1.05 * sh[i]);
+        if (d < g) dens = Math.max(dens, 0.34 + 0.6 * tone);                             // a firm crest line
+        if (dens < 0.42) {                                                               // light tones: sparse small dots
+          if (dens / 0.42 < bayer(c, r)) continue;
+          ctx.rect(x - dot / 2, y - dot / 2, dot, dot);
+        } else {                                                                         // dark tones: dots swell
+          R = (dot + (big - dot) * Math.min(1, (dens - 0.42) / 0.5)) / 2;
+          ctx.moveTo(x + R, y); ctx.arc(x, y, R, 0, 6.2832);
+        }
+      }
+    }
+    ctx.fill();
+
+    // the growth line: follows one ridge, tucked behind any nearer hill
+    ctx.strokeStyle = '#0b8f63'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    var open = false;
+    ctx.beginPath();
+    for (c = 0; c < line.length; c++) {
+      if (line[c] !== line[c]) { open = false; continue; }
+      if (open) ctx.lineTo(c * g, line[c] - 1); else { ctx.moveTo(c * g, line[c] - 1); open = true; }
+    }
+    ctx.stroke();
+    var pos = ((t * 0.00006) % 1) * (line.length - 2), pi = Math.floor(pos), pf = pos - pi;
+    var ya = line[pi], yb = line[pi + 1];
+    if (ya === ya && yb === yb) {
+      var px = (pi + pf) * g, py = ya + (yb - ya) * pf - 1;
+      var gl = ctx.createRadialGradient(px, py, 0, px, py, 14);
+      gl.addColorStop(0, 'rgba(18,190,128,.8)'); gl.addColorStop(1, 'rgba(18,190,128,0)');
+      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(px, py, 14, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = '#0b8f63'; ctx.beginPath(); ctx.arc(px, py, 4, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = '#f3f2ee'; ctx.beginPath(); ctx.arc(px, py, 1.5, 0, 6.2832); ctx.fill();
+    }
+  };
+  scenes.hero.fps = 30;
+
   /* ---------------- RUNTIME ---------------- */
   function setup(el) {
     var name = el.getAttribute('data-scene');
@@ -318,16 +502,16 @@
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
+    var last = -1e9, gapMs = scene.fps ? 1000 / scene.fps - 2 : 0;
     function frame(ts) {
-      ctx.clearRect(0, 0, W, H);
-      scene(ctx, ts, W, H);
+      if (ts - last >= gapMs) { last = ts; ctx.clearRect(0, 0, W, H); scene(ctx, ts, W, H); }
       if (active) raf = requestAnimationFrame(frame);
     }
     function start() { if (!active) { active = true; raf = requestAnimationFrame(frame); } }
     function stop() { active = false; cancelAnimationFrame(raf); }
 
     resize();
-    window.addEventListener('resize', function () { resize(); if (!active) frame(performance.now()); });
+    window.addEventListener('resize', function () { resize(); last = -1e9; if (!active) frame(performance.now()); });
 
     if (REDUCE) { frame(1600); return; } // single representative static frame
 

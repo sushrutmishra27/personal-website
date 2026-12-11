@@ -1,88 +1,119 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Reading List · Sushrut Mishra</title>
+<title>Reading list · Sushrut KM</title>
+<meta name="description" content="Books that shaped how Sushrut KM thinks about marketing, writing, and building." />
+<meta property="og:title" content="Reading list · Sushrut KM" />
+<meta property="og:description" content="Books that shaped how Sushrut KM thinks about marketing, writing, and building." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://sushrutmishra27.github.io/personal-website/assets/headshot.png" />
+<meta name="twitter:card" content="summary" />
+<meta name="theme-color" content="#f3f2ee" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070809'/%3E%3Ccircle cx='19' cy='45' r='5.5' fill='%23e7ecf1'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23e7ecf1'/%3E%3Ccircle cx='45' cy='19' r='5.5' fill='%2343e58f'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="v2.css" />
 </head>
-<body data-page="reading">
-  <button class="menu-btn" id="menuBtn">☰</button>
-  <div class="layout">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="index.html"><span class="signature">Sushrut</span></a>
-      <nav class="nav-group">
-        <div class="label">Menu</div>
-        <a class="nav-item" href="index.html"><span class="num">01</span> Home <span class="arrow">↗</span></a>
-        <a class="nav-item" href="about.html"><span class="num">02</span> About <span class="arrow">↗</span></a>
-        <a class="nav-item" href="projects.html"><span class="num">03</span> Projects <span class="arrow">↗</span></a>
-        <a class="nav-item" href="kind-words.html"><span class="num">04</span> Kind Words <span class="arrow">↗</span></a>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><i></i>Sushrut KM</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="projects.html">Work</a>
+        <a href="writing.html">Writing</a>
+        <a href="about.html">About</a>
+        <a href="kind-words.html">Kind words</a>
+        <a href="toolkit.html">Toolkit</a>
+        <a class="nav-cta" href="mailto:sushrutmishra27@gmail.com">Get in touch</a>
       </nav>
-      <nav class="nav-group">
-        <div class="label">Resources</div>
-        <a class="nav-item" href="writing.html"><span class="num">05</span> Writing <span class="arrow">↗</span></a>
-        <a class="nav-item" href="toolkit.html"><span class="num">06</span> Skills &amp; Toolkit <span class="arrow">↗</span></a>
-        <a class="nav-item active" href="reading.html"><span class="num">07</span> Reading List <span class="arrow">↗</span></a>
-      </nav>
-      <nav class="nav-group">
-        <div class="label">Connect</div>
-        <a class="nav-item" href="mailto:sushrutmishra27@gmail.com"><span class="num">08</span> Contact <span class="arrow">↗</span></a>
-        <a class="nav-item" href="https://www.linkedin.com/in/sushrutkm/" target="_blank" rel="noopener"><span class="num"></span> LinkedIn <span class="arrow">↗</span></a>
-        <a class="nav-item" href="https://x.com/SushrutKM" target="_blank" rel="noopener"><span class="num"></span> X <span class="arrow">↗</span></a>
-      </nav>
-      <div class="sidebar-footer">
-        <div class="theme-toggle" id="themeToggle">
-          <button data-theme-set="light" class="active">light</button>
-          <button data-theme-set="dark">dark</button>
-          <button data-theme-set="auto">auto</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Reading list · 10 books, always growing</p>
+        <div class="ph-grid">
+          <h1><span class="dim">Books that changed</span><br />how I work.</h1>
+          <p class="ph-lede">Books that shaped how I think about marketing, writing, and building. A living list, updated as I go.</p>
         </div>
       </div>
-    </aside>
+    </section>
 
-    <main class="content">
+    <section class="block">
       <div class="wrap">
-        <section class="page-head">
-          <span class="kicker mono">// reading list</span>
-          <h1>Reading list</h1>
-          <p class="lede">Books that shaped how I think about marketing, writing, and building. A living list, updated as I go.</p>
-        </section>
-
-        <section class="list-group">
-          <div class="section-head"><h2>Marketing &amp; growth</h2></div>
-          <div class="list-row"><span class="lead-col">April Dunford</span><div class="body"><h3>Obviously Awesome</h3><p>The clearest book on positioning I've read, and I re-read it often.</p></div></div>
-          <div class="list-row"><span class="lead-col">Donald Miller</span><div class="body"><h3>Building a StoryBrand</h3><p>Why clarity beats cleverness in almost every piece of marketing.</p></div></div>
-          <div class="list-row"><span class="lead-col">Seth Godin</span><div class="body"><h3>This Is Marketing</h3><p>Marketing as service, not noise. Changed how I frame everything.</p></div></div>
-          <div class="list-row"><span class="lead-col">Robert Cialdini</span><div class="body"><h3>Influence</h3><p>The persuasion classic every marketer should read at least once.</p></div></div>
-        </section>
-
-        <section class="list-group">
-          <div class="section-head"><h2>Writing &amp; content</h2></div>
-          <div class="list-row"><span class="lead-col">Ann Handley</span><div class="body"><h3>Everybody Writes</h3><p>A practical bible for anyone who writes for a living.</p></div></div>
-          <div class="list-row"><span class="lead-col">William Zinsser</span><div class="body"><h3>On Writing Well</h3><p>The book that taught me to cut, then cut again.</p></div></div>
-          <div class="list-row"><span class="lead-col">Chip &amp; Dan Heath</span><div class="body"><h3>Made to Stick</h3><p>Why some ideas survive and others die. Useful for every headline.</p></div></div>
-        </section>
-
-        <section class="list-group">
-          <div class="section-head"><h2>Mindset &amp; craft</h2></div>
-          <div class="list-row"><span class="lead-col">Austin Kleon</span><div class="body"><h3>Show Your Work!</h3><p>The nudge that got me building in public in the first place.</p></div></div>
-          <div class="list-row"><span class="lead-col">James Clear</span><div class="body"><h3>Atomic Habits</h3><p>How the small daily reps actually compound. The writing ones especially.</p></div></div>
-          <div class="list-row"><span class="lead-col">Eric Jorgenson</span><div class="body"><h3>The Almanack of Naval Ravikant</h3><p>On leverage, judgment, and playing long games. I keep coming back to it.</p></div></div>
-        </section>
-
-        <section>
-          <div class="footer-cta">
-            <h2>Got a book I should read?</h2>
-            <p>I'm always taking recommendations, especially on marketing, code, and craft.</p>
-            <a class="btn btn-primary" href="https://www.linkedin.com/in/sushrutkm/" target="_blank" rel="noopener">Send me one →</a>
-          </div>
-          <div class="foot-meta"><span class="mono">© 2026 Sushrut Mishra</span><span class="mono">always reading</span></div>
-        </section>
+        <div class="group-head"><h2>The shelf</h2><span>// re-read more often than I'd admit</span></div>
+        <div class="krow">
+          <div class="k-label"><small>01</small><h3>Marketing &amp; growth</h3><p>Positioning, persuasion and why people buy.</p></div>
+          <div><div class="book"><h4>Obviously Awesome</h4><small>April Dunford</small><p>The clearest book on positioning I've read, and I re-read it often.</p></div><div class="book"><h4>Building a StoryBrand</h4><small>Donald Miller</small><p>Why clarity beats cleverness in almost every piece of marketing.</p></div><div class="book"><h4>This Is Marketing</h4><small>Seth Godin</small><p>Marketing as service, not noise. Changed how I frame everything.</p></div><div class="book"><h4>Influence</h4><small>Robert Cialdini</small><p>The persuasion classic every marketer should read at least once.</p></div></div>
+        </div>
+        <div class="krow">
+          <div class="k-label"><small>02</small><h3>Writing &amp; content</h3><p>How to say it so people actually read it.</p></div>
+          <div><div class="book"><h4>Everybody Writes</h4><small>Ann Handley</small><p>A practical bible for anyone who writes for a living.</p></div><div class="book"><h4>On Writing Well</h4><small>William Zinsser</small><p>The book that taught me to cut, then cut again.</p></div><div class="book"><h4>Made to Stick</h4><small>Chip &amp; Dan Heath</small><p>Why some ideas survive and others die. Useful for every headline.</p></div></div>
+        </div>
+        <div class="krow">
+          <div class="k-label"><small>03</small><h3>Mindset &amp; craft</h3><p>Showing up, compounding, playing long games.</p></div>
+          <div><div class="book"><h4>Show Your Work!</h4><small>Austin Kleon</small><p>The nudge that got me building in public in the first place.</p></div><div class="book"><h4>Atomic Habits</h4><small>James Clear</small><p>How the small daily reps actually compound. The writing ones especially.</p></div><div class="book"><h4>The Almanack of Naval Ravikant</h4><small>Eric Jorgenson</small><p>On leverage, judgment, and playing long games. I keep coming back to it.</p></div></div>
+        </div>
       </div>
-    </main>
-  </div>
-  <script src="script.js"></script>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="f-cta">
+        <div>
+          <p class="eyebrow">// recommendations welcome</p>
+          <h2>Got a book I should read?</h2>
+          <p>I'm always taking recommendations, especially on marketing, code, and craft.</p>
+        </div>
+        <div class="f-actions">
+          <a class="btn btn-sig" href="mailto:sushrutmishra27@gmail.com">Email me</a>
+          <button class="btn btn-line" type="button" data-copy="sushrutmishra27@gmail.com"><span class="clabel">Copy email</span></button>
+          <a class="btn btn-line" href="https://www.linkedin.com/in/sushrutkm/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="footer-grid">
+        <div>
+          <div class="f-brand">Sushrut KM</div>
+          <p class="f-note">Developer turned marketer. Head of Growth &amp; Content at Devable.ai.</p>
+          <span class="f-time"><i></i><span class="js-time">Pune, India</span></span>
+        </div>
+        <div>
+          <h4>Pages</h4>
+          <a href="index.html">Home</a>
+          <a href="projects.html">Work</a>
+          <a href="writing.html">Writing</a>
+          <a href="about.html">About</a>
+        </div>
+        <div>
+          <h4>More</h4>
+          <a href="kind-words.html">Kind words</a>
+          <a href="toolkit.html">Skills &amp; toolkit</a>
+          <a href="reading.html">Reading list</a>
+          <a href="https://sushrut27.substack.com/" target="_blank" rel="noopener">Newsletter ↗</a>
+        </div>
+        <div>
+          <h4>Elsewhere</h4>
+          <a href="https://www.linkedin.com/in/sushrutkm/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://x.com/SushrutKM" target="_blank" rel="noopener">X ↗</a>
+          <a href="https://github.com/sushrutmishra27" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://sushrut27.substack.com/" target="_blank" rel="noopener">Substack ↗</a>
+        </div>
+      </div>
+      <div class="foot-base">
+        <span>© 2026 Sushrut KM · Pune, India</span>
+        <span>designed &amp; coded by me</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="cards.js"></script>
 </body>
 </html>
