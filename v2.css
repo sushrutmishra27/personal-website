@@ -57,10 +57,9 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.12}
 .hero-chip:hover{border-color:var(--ink);color:var(--ink)}
 .hero-chip img{width:28px;height:28px;border-radius:50%;object-fit:cover}
 .hero-chip b{font-weight:600;color:var(--ink)}
-.hero h1{font-size:clamp(2.1rem,5.3vw,4.15rem);font-weight:600;letter-spacing:-.045em;line-height:1.06;margin-top:26px}
-.hero h1 span{display:block}
+.hero h1{font-size:clamp(1.85rem,4.75vw,3.6rem);font-weight:600;letter-spacing:-.04em;line-height:1.1;margin-top:26px;max-width:18.2em;text-wrap:balance}
 .hero-sub{max-width:620px;margin-top:22px;font-size:1.12rem;color:var(--muted)}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .hero-stage{position:relative;height:clamp(250px,33vw,440px);margin-top:-20px;
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%);mask-image:linear-gradient(180deg,transparent 0,#000 16%)}
 .hero-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
