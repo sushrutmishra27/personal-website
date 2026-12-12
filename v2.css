@@ -52,14 +52,15 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.12}
 
 /* ---------- HOME HERO ---------- */
 .hero{position:relative;overflow:hidden;padding:54px 0 0}
-.hero-top{position:relative;z-index:2}
-.hero-chip{display:inline-flex;align-items:center;gap:10px;padding:5px 15px 5px 5px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.84rem;color:var(--muted);transition:var(--t)}
+.hero-top{position:relative;z-index:2;text-align:center}
+.hero-chip{display:inline-flex;white-space:nowrap;align-items:center;gap:10px;padding:5px 15px 5px 5px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.84rem;color:var(--muted);transition:var(--t)}
 .hero-chip:hover{border-color:var(--ink);color:var(--ink)}
+@media(max-width:360px){.hero-chip{font-size:.74rem;gap:7px;padding-right:11px}}
 .hero-chip img{width:28px;height:28px;border-radius:50%;object-fit:cover}
 .hero-chip b{font-weight:600;color:var(--ink)}
-.hero h1{font-size:clamp(1.4rem,7.4vw,5rem);font-weight:600;letter-spacing:-.05em;line-height:1.04;margin-top:26px}
-.hero-sub{max-width:800px;text-wrap:balance;margin-top:20px;font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.45;color:var(--muted)}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero h1{font-size:clamp(1.4rem,7.4vw,5rem);font-weight:600;letter-spacing:-.05em;line-height:1.04;margin-top:28px}
+.hero-sub{max-width:21.5em;margin:22px auto 0;text-wrap:balance;font-size:clamp(1.15rem,3.1vw,2.3rem);line-height:1.26;letter-spacing:-.02em;color:var(--muted)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
 .hero-stage{position:relative;height:clamp(250px,33vw,440px);margin-top:-20px;
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%);mask-image:linear-gradient(180deg,transparent 0,#000 16%)}
 .hero-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -428,7 +429,6 @@ section[id]{scroll-margin-top:58px}
   .wrap,.nav-inner{padding-left:20px;padding-right:20px}
   .nav-links{padding-left:20px;padding-right:20px}
   .hero{padding-top:36px}
-  .hero-chip span.opt{display:none}
   .tk{padding:15px 0}.tk b{font-size:1.25rem}
   .work-grid,.talks-grid,.writing-grid,.feat-side{grid-template-columns:1fr}
   .praise-grid{columns:1}
